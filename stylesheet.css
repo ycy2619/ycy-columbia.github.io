@@ -220,6 +220,43 @@ strong {
   vertical-align: middle;
 }
 
+/* Two-column body: News rail on the left, everything else on the right.
+   align-items: start is what lets the rail's sticky positioning work — a
+   stretched grid item is already full height and never sticks. */
+.body-grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.news-rail {
+  position: sticky;
+  top: 66px;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+}
+
+/* The rail is narrow, so stack each item's date above its text */
+.news-rail .news-item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 12px 0;
+}
+
+.news-rail .news-item p,
+.news-rail .news-item a {
+  font-size: 15px;
+}
+
+.news-rail .news-date {
+  font-size: 14px;
+}
+
+.main-col > *:first-child .section-heading {
+  margin-top: 34px;
+}
+
 /* ============================================================
    Headings
    ============================================================ */
@@ -579,6 +616,36 @@ span.highlight {
    Responsive
    ============================================================ */
 
+/* Below this the rail would squeeze the main column too hard — stack it */
+@media screen and (max-width: 880px) {
+  .body-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .news-rail {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  /* back to the full-width date-column layout once stacked */
+  .news-rail .news-item {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 24px;
+    padding: 14px 0;
+  }
+
+  .news-rail .news-item p,
+  .news-rail .news-item a {
+    font-size: 16px;
+  }
+
+  .news-rail .news-date {
+    font-size: 15px;
+  }
+}
+
 @media screen and (max-width: 980px) {
   .nav-container {
     gap: 14px;
@@ -641,7 +708,10 @@ span.highlight {
     font-size: 15px;
   }
 
-  .news-item {
+  /* .news-rail .news-item is listed too: the 880px rule that restores the
+     date column is more specific than a bare .news-item and would win here. */
+  .news-item,
+  .news-rail .news-item {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
