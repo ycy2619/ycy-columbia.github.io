@@ -358,6 +358,22 @@ h3.subsection-heading {
   margin-bottom: 15px;
 }
 
+/* Availability notice — reuses the same red as the award highlights */
+.job-notice {
+  color: #b82222;
+  font-weight: 700;
+}
+
+.job-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.job-notice a:hover,
+.job-notice a:focus {
+  color: #f09228;
+}
+
 .profile-bio ul {
   list-style-position: outside;
   padding-left: 22px;
