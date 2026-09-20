@@ -136,7 +136,7 @@ strong {
 }
 
 .nav-container {
-  max-width: 920px;
+  max-width: 1090px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -199,7 +199,7 @@ strong {
 
 .page-table {
   width: 100%;
-  max-width: 910px;
+  max-width: 1080px;
   border: 0;
   border-spacing: 0;
   border-collapse: separate;
@@ -226,7 +226,7 @@ strong {
 .body-grid {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
-  gap: 16px;
+  gap: 32px;
   align-items: start;
 }
 
