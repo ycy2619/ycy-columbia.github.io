@@ -258,7 +258,9 @@ h3.subsection-heading {
    ============================================================ */
 
 .profile-cell {
-  padding: 24px 20px 20px;
+  /* bottom padding matches .section-cell so the hero-to-Research gap is
+     the same 44px as every other section boundary */
+  padding: 24px 20px 10px;
   width: 100%;
   vertical-align: middle;
 }
@@ -356,6 +358,10 @@ h3.subsection-heading {
 .profile-bio p {
   margin-top: 0;
   margin-bottom: 15px;
+}
+
+.profile-bio > *:last-child {
+  margin-bottom: 0;
 }
 
 /* Research section */
