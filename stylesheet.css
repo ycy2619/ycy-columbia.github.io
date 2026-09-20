@@ -358,6 +358,25 @@ h3.subsection-heading {
   margin-bottom: 15px;
 }
 
+/* Research section */
+.research-intro {
+  margin-top: -4px;
+}
+
+.research-list {
+  list-style-position: outside;
+  padding-left: 22px;
+  margin: 0;
+}
+
+.research-list li {
+  margin-bottom: 14px;
+}
+
+.research-list li:last-child {
+  margin-bottom: 0;
+}
+
 /* Availability notice — reuses the same red as the award highlights */
 .job-notice {
   color: #b82222;
