@@ -437,6 +437,13 @@ h3.subsection-heading {
   margin-left: 0.28em;
 }
 
+/* The Columbia crest carries lettering and a motto banner, so it needs
+   more height than a plain mark to stay legible inline */
+.org-icon-crest {
+  height: 1.45em;
+  vertical-align: -0.42em;
+}
+
 .profile-bio {
   margin-top: 26px;
 }
