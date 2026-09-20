@@ -392,13 +392,6 @@ h3.subsection-heading {
   margin-left: 0.28em;
 }
 
-/* Wordmark logos are letterforms rather than symbols, so they sit a
-   little lower and shorter than a square mark at the same height */
-.org-icon-wide {
-  height: 1.05em;
-  vertical-align: -0.16em;
-}
-
 .profile-bio {
   margin-top: 26px;
 }
