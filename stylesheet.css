@@ -263,22 +263,27 @@ h3.subsection-heading {
   vertical-align: middle;
 }
 
+/* Text in column 1, photo pinned to column 2 — grid placement, so the
+   photo sits right regardless of DOM order. */
 .profile-overview {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 185px;
+  gap: 36px;
   align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
 }
 
 .profile-photo-link {
   display: block;
-  flex: 0 0 auto;
+  grid-column: 2;
+  grid-row: 1;
   line-height: 0;
+  width: 185px;
 }
 
 .profile-photo {
-  width: 175px;
-  height: 175px;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
   object-fit: cover;
   border-radius: 50%;
   display: block;
@@ -290,7 +295,8 @@ h3.subsection-heading {
 }
 
 .profile-contact {
-  flex: 1 1 260px;
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
 }
 
@@ -543,12 +549,12 @@ span.highlight {
   }
 
   .profile-overview {
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 24px;
   }
 
-  .profile-photo {
+  .profile-photo-link {
     width: 140px;
-    height: 140px;
   }
 
   .profile-hero h1 {
@@ -579,15 +585,16 @@ span.highlight {
     gap: 4px;
   }
 
+  /* Single column: photo stacks above the name, following DOM order */
   .profile-overview {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
-  /* flex-basis switches to the vertical axis here — reset it or the
-     contact block reserves 260px of height it does not need */
+  .profile-photo-link,
   .profile-contact {
-    flex: 0 1 auto;
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .publication-thumb {
