@@ -277,6 +277,51 @@ h2.section-heading {
   padding-bottom: 8px;
 }
 
+/* Collapsible sections. <details open> keeps the content in the DOM and
+   visible by default, so search engines and no-JS readers are unaffected. */
+.section-summary {
+  cursor: pointer;
+  list-style: none; /* hides the default triangle in Firefox */
+}
+
+.section-summary::-webkit-details-marker {
+  display: none; /* and in Safari/Chrome */
+}
+
+/* Chevron, drawn as a rotated corner. ::before floats first, so it lands
+   right of .heading-link rather than left of it. */
+.section-summary .section-heading::before {
+  content: "";
+  float: right;
+  width: 8px;
+  height: 8px;
+  margin: 12px 2px 0 14px;
+  border-right: 2px solid #9aa3ad;
+  border-bottom: 2px solid #9aa3ad;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.section-details[open] > .section-summary .section-heading::before {
+  margin-top: 16px;
+  transform: rotate(-135deg);
+}
+
+.section-summary:hover .section-heading::before,
+.section-summary:focus-visible .section-heading::before {
+  border-color: #1D4F91;
+}
+
+.section-summary:focus-visible {
+  outline: 2px solid #1D4F91;
+  outline-offset: 2px;
+}
+
+/* A closed section still needs breathing room before the next heading */
+.section-details:not([open]) > .section-summary .section-heading {
+  margin-bottom: 4px;
+}
+
 h3.subsection-heading {
   font-family: inherit;
   font-size: 18px;
